@@ -1382,9 +1382,14 @@ async function renderLibrary() {
     viewButton.addEventListener("click", async () => {
 
       const analysis = await getRecord(
-        "trackAnalyses",
-        track.id
-      );
+  "trackAnalyses",
+  track.id
+);
+
+const tagRecord = await getRecord(
+  "musicTags",
+  track.id
+);
 
       if (!analysis) {
 
