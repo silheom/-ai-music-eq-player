@@ -940,19 +940,31 @@ async function processAudioFile(file) {
 
     };
 
-    const analysisRecord = {
+     
+const analysisRecord = {
 
-      id: trackId,
-      trackId,
-      analyzedAt: now,
+  id: trackId,
+  trackId,
+  analyzedAt: now,
 
-      ...analysis
+  ...analysis
 
-    };
+};
 
-    await saveRecord("tracks", track);
-    await saveRecord("trackAnalyses", analysisRecord);
+const tagRecord = generateAcousticTags({
+  ...analysis,
+  trackId
+});
 
+await saveRecord("tracks", track);
+await saveRecord("trackAnalyses", analysisRecord);
+await saveRecord("musicTags", tagRecord);
+
+state.lastAnalysis = analysisRecord;
+
+displayAnalysis(track, analysisRecord, tagRecord);
+
+     
     state.lastAnalysis = analysisRecord;
 
     displayAnalysis(track, analysisRecord);
