@@ -897,3 +897,61 @@ button {
 [hidden] {
   display: none !important;
 }
+
+
+/* =====================================
+   STEP 3 - ACOUSTIC TAGS
+===================================== */
+
+.acoustic-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.acoustic-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid rgba(165, 140, 255, 0.35);
+  border-radius: 20px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tag-evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tag-evidence-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tag-evidence-item:last-child {
+  border-bottom: 0;
+}
+
+.tag-evidence-item strong {
+  display: block;
+  font-size: 12px;
+}
+
+.tag-evidence-item span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.empty-tags {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
