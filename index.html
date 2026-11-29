@@ -306,23 +306,26 @@
 
 
       <!-- 라이브러리 -->
-      <section class="page" id="page-library">
-        <div class="page-heading">
-          <span class="eyebrow">MY COLLECTION</span>
-          <h2>음악 라이브러리</h2>
-          <p>저장한 음악과 EQ를 관리합니다.</p>
-        </div>
+<section class="page" id="page-library">
+  <div class="page-heading">
+    <span class="eyebrow">MY COLLECTION</span>
+    <h2>음악 라이브러리</h2>
+    <p>이 기기의 브라우저에 저장된 음악 파일입니다.</p>
+  </div>
 
-        <div class="placeholder-panel">
-          <div class="placeholder-icon">♫</div>
-          <h3>나의 음악 보관함</h3>
-          <p>
-            곡별 다중 EQ 저장, 수정, 복제,
-            삭제 및 즐겨찾기 기능을 구현할 예정입니다.
-          </p>
-          <span class="feature-status">5단계 개발 예정</span>
-        </div>
-      </section>
+  <div class="library-summary">
+    <span>저장된 음악</span>
+    <strong id="libraryTrackCount">0곡</strong>
+  </div>
+
+  <div id="libraryList" class="library-list">
+    <div class="empty-library">
+      아직 저장된 음악이 없습니다.<br>
+      음악 분석 화면에서 파일을 가져와 보세요.
+    </div>
+  </div>
+</section>
+
 
 
       <!-- 플레이어 -->
