@@ -975,6 +975,200 @@ async function processAudioFile(file) {
 
 
 /* =========================================
+   12-1. ACOUSTIC TAG GENERATION
+========================================= */
+
+function generateAcousticTags(analysis) {
+
+  const tags = [];
+
+  function add(category, label, evidence) {
+
+    tags.push({
+      category,
+      label,
+      evidence
+    });
+
+  }
+
+  const low = analysis.bands.low;
+  const mid = analysis.bands.mid;
+  const high = analysis.bands.high;
+
+  /* 주파수 대역 */
+
+  if (low >= 70) {
+    add("주파수", "저음 에너지 매우 우세",
+      `저음 에너지 비율 ${low.toFixed(1)}%`);
+  } else if (low >= 55) {
+    add("주파수", "저음 중심",
+      `저음 에너지 비율 ${low.toFixed(1)}%`);
+  } else if (low >= 40) {
+    add("주파수", "저음 비중 높음",
+      `저음 에너지 비율 ${low.toFixed(1)}%`);
+  } else if (low <= 20) {
+    add("주파수", "저음 비중 낮음",
+      `저음 에너지 비율 ${low.toFixed(1)}%`);
+  } else {
+    add("주파수", "저음 비중 보통",
+      `저음 에너지 비율 ${low.toFixed(1)}%`);
+  }
+
+  if (mid >= 30) {
+    add("주파수", "중음 에너지 존재감",
+      `중음 에너지 비율 ${mid.toFixed(1)}%`);
+  } else if (mid <= 12) {
+    add("주파수", "중음 비중 낮음",
+      `중음 에너지 비율 ${mid.toFixed(1)}%`);
+  } else {
+    add("주파수", "중음 비중 보통",
+      `중음 에너지 비율 ${mid.toFixed(1)}%`);
+  }
+
+  if (high >= 18) {
+    add("주파수", "고음 에너지 풍부",
+      `고음 에너지 비율 ${high.toFixed(1)}%`);
+  } else if (high >= 8) {
+    add("주파수", "고음 요소 존재",
+      `고음 에너지 비율 ${high.toFixed(1)}%`);
+  } else if (high <= 3) {
+    add("주파수", "고음 에너지 적음",
+      `고음 에너지 비율 ${high.toFixed(1)}%`);
+  } else {
+    add("주파수", "고음 비중 보통",
+      `고음 에너지 비율 ${high.toFixed(1)}%`);
+  }
+
+  /* 스펙트럼 중심 */
+
+  if (analysis.centroid < 500) {
+    add("음색", "저주파 중심 스펙트럼",
+      `주파수 중심 ${Math.round(analysis.centroid)}Hz`);
+  } else if (analysis.centroid >= 3000) {
+    add("음색", "고주파 성분 중심 스펙트럼",
+      `주파수 중심 ${Math.round(analysis.centroid)}Hz`);
+  } else {
+    add("음색", "중저역 중심 스펙트럼",
+      `주파수 중심 ${Math.round(analysis.centroid)}Hz`);
+  }
+
+  /* 평균 음량 */
+
+  const rmsDb = analysis.rmsDbFS ??
+    (analysis.rms > 0
+      ? 20 * Math.log10(analysis.rms)
+      : -Infinity);
+
+  if (rmsDb >= -9) {
+    add("음량", "평균 음량 높음",
+      `RMS ${rmsDb.toFixed(1)}dBFS`);
+  } else if (rmsDb <= -20) {
+    add("음량", "평균 음량 낮음",
+      `RMS ${rmsDb.toFixed(1)}dBFS`);
+  } else {
+    add("음량", "평균 음량 중간",
+      `RMS ${rmsDb.toFixed(1)}dBFS`);
+  }
+
+  /* 구간별 음량 변화 */
+
+  if (analysis.estimatedLevelSpread >= 15) {
+    add("다이내믹", "구간별 음량 편차 큼",
+      `측정 구간 RMS 편차 ${analysis.estimatedLevelSpread.toFixed(1)}dB`);
+  } else if (analysis.estimatedLevelSpread <= 5) {
+    add("다이내믹", "구간별 음량 안정적",
+      `측정 구간 RMS 편차 ${analysis.estimatedLevelSpread.toFixed(1)}dB`);
+  } else {
+    add("다이내믹", "구간별 음량 변화 보통",
+      `측정 구간 RMS 편차 ${analysis.estimatedLevelSpread.toFixed(1)}dB`);
+  }
+
+  /* 채널 */
+
+  if (analysis.channelCount === 1) {
+    add("채널", "모노 오디오",
+      "오디오 채널 1개");
+  } else {
+    add("채널", "다채널 오디오",
+      `오디오 채널 ${analysis.channelCount}개`);
+  }
+
+  /* 피크 */
+
+  if (analysis.peak > 1) {
+    add("피크", "디코딩 피크 오버슈트 관찰",
+      `샘플 피크 ${analysis.peakDb}`);
+  }
+
+  return {
+    id: analysis.trackId,
+    trackId: analysis.trackId,
+    generatedAt: new Date().toISOString(),
+    method: "Rule-based acoustic classification",
+    tags
+  };
+
+}
+
+
+/* =========================================
+   12-2. DISPLAY ACOUSTIC TAGS
+========================================= */
+
+function displayAcousticTags(tagRecord) {
+
+  const tagList = document.getElementById("acousticTagList");
+  const evidenceList = document.getElementById("acousticTagEvidence");
+
+  if (!tagList || !evidenceList) return;
+
+  tagList.replaceChildren();
+  evidenceList.replaceChildren();
+
+  if (!tagRecord || !tagRecord.tags || !tagRecord.tags.length) {
+
+    const empty = document.createElement("p");
+
+    empty.className = "empty-tags";
+    empty.textContent = "생성된 음악 특성 태그가 없습니다.";
+
+    tagList.appendChild(empty);
+
+    return;
+
+  }
+
+  tagRecord.tags.forEach(tag => {
+
+    const badge = document.createElement("span");
+
+    badge.className = "acoustic-tag";
+    badge.textContent = tag.label;
+
+    tagList.appendChild(badge);
+
+    const evidence = document.createElement("div");
+
+    evidence.className = "tag-evidence-item";
+
+    const title = document.createElement("strong");
+    title.textContent = `[${tag.category}] ${tag.label}`;
+
+    const description = document.createElement("span");
+    description.textContent = `판정 근거: ${tag.evidence}`;
+
+    evidence.appendChild(title);
+    evidence.appendChild(description);
+
+    evidenceList.appendChild(evidence);
+
+  });
+
+}
+
+
+/* =========================================
    13. DISPLAY ANALYSIS
 ========================================= */
 
