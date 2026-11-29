@@ -151,24 +151,138 @@
       </section>
 
 
-      <!-- 음악 분석 -->
-      <section class="page" id="page-analysis">
-        <div class="page-heading">
-          <span class="eyebrow">AUDIO ANALYSIS</span>
-          <h2>음악 분석</h2>
-          <p>음악의 실제 음향적 특성을 분석합니다.</p>
-        </div>
 
-        <div class="placeholder-panel">
-          <div class="placeholder-icon">◉</div>
-          <h3>오디오 분석 엔진</h3>
-          <p>
-            실제 오디오 파일을 기반으로 FFT, RMS,
-            주파수 분포 및 음악적 특성을 분석할 예정입니다.
-          </p>
-          <span class="feature-status">3단계 개발 예정</span>
+<!-- 음악 분석 -->
+<section class="page" id="page-analysis">
+  <div class="page-heading">
+    <span class="eyebrow">AUDIO ANALYSIS</span>
+    <h2>음악 분석</h2>
+    <p>음악 파일의 실제 오디오 신호를 측정합니다.</p>
+  </div>
+
+  <div class="analysis-upload-panel">
+    <div class="upload-icon">♫</div>
+    <h3>음악 파일 가져오기</h3>
+    <p>스마트폰에 저장된 오디오 파일을 선택하세요.</p>
+
+    <label class="upload-button" for="audioFileInput">
+      음악 파일 선택
+    </label>
+    <input
+      type="file"
+      id="audioFileInput"
+      accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"
+    >
+
+    <div id="selectedFileName" class="selected-file">
+      선택된 파일이 없습니다.
+    </div>
+
+    <button id="analyzeAudioButton" class="primary-button" disabled>
+      오디오 분석 시작
+    </button>
+
+    <div id="analysisStatus" class="analysis-status" aria-live="polite">
+      분석할 음악 파일을 선택하세요.
+    </div>
+  </div>
+
+  <div id="analysisResults" class="analysis-results" hidden>
+    <div class="result-heading">
+      <span class="eyebrow">ANALYSIS RESULT</span>
+      <h3 id="resultTrackName">분석 결과</h3>
+      <p id="resultTrackInfo"></p>
+    </div>
+
+    <div class="analysis-metric-grid">
+      <div class="metric-card">
+        <span>재생 시간</span>
+        <strong id="metricDuration">-</strong>
+      </div>
+      <div class="metric-card">
+        <span>샘플링 주파수</span>
+        <strong id="metricSampleRate">-</strong>
+      </div>
+      <div class="metric-card">
+        <span>RMS 음량</span>
+        <strong id="metricRms">-</strong>
+      </div>
+      <div class="metric-card">
+        <span>최대 피크</span>
+        <strong id="metricPeak">-</strong>
+      </div>
+    </div>
+
+    <div class="analysis-chart-card">
+      <h3>주파수 스펙트럼</h3>
+      <p>실제 오디오 신호에서 측정한 주파수 분포입니다.</p>
+      <canvas id="spectrumCanvas" height="180"></canvas>
+    </div>
+
+    <div class="analysis-chart-card">
+      <h3>주파수 대역별 에너지</h3>
+      <p>전체 측정 에너지에서 각 대역이 차지하는 비율입니다.</p>
+
+      <div class="frequency-row">
+        <div class="frequency-label">
+          <span>저음 · 20~250Hz</span>
+          <strong id="lowEnergyValue">-</strong>
         </div>
-      </section>
+        <div class="frequency-track">
+          <div id="lowEnergyBar" class="frequency-fill low-fill"></div>
+        </div>
+      </div>
+
+      <div class="frequency-row">
+        <div class="frequency-label">
+          <span>중음 · 250~4,000Hz</span>
+          <strong id="midEnergyValue">-</strong>
+        </div>
+        <div class="frequency-track">
+          <div id="midEnergyBar" class="frequency-fill mid-fill"></div>
+        </div>
+      </div>
+
+      <div class="frequency-row">
+        <div class="frequency-label">
+          <span>고음 · 4,000~20,000Hz</span>
+          <strong id="highEnergyValue">-</strong>
+        </div>
+        <div class="frequency-track">
+          <div id="highEnergyBar" class="frequency-fill high-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-chart-card">
+      <h3>추가 음향 측정값</h3>
+
+      <div class="settings-row">
+        <span>주파수 중심</span>
+        <strong id="metricCentroid">-</strong>
+      </div>
+      <div class="settings-row">
+        <span>85% 스펙트럼 롤오프</span>
+        <strong id="metricRolloff">-</strong>
+      </div>
+      <div class="settings-row">
+        <span>구간 음량 편차</span>
+        <strong id="metricDynamics">-</strong>
+      </div>
+      <div class="settings-row">
+        <span>제로 크로싱 비율</span>
+        <strong id="metricZeroCrossing">-</strong>
+      </div>
+    </div>
+
+    <p class="analysis-disclaimer">
+      위 결과는 실제 디지털 오디오 신호를 바탕으로 계산한 측정값입니다.
+      구간 음량 편차는 분석 구간의 RMS 분포를 이용한 추정치이며,
+      표준 LUFS 다이내믹 레인지 측정값과 동일하지 않습니다.
+    </p>
+  </div>
+</section>
+
 
 
       <!-- EQ 제작 -->
