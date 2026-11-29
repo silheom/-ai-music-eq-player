@@ -1399,7 +1399,7 @@ const tagRecord = await getRecord(
 
       }
 
-      displayAnalysis(track, analysis);
+      displayAnalysis(track, analysis, tagRecord);
       navigateTo("analysis");
 
       elements.analysisStatus.textContent =
