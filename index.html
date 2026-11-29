@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#10131a">
+  <meta name="description" content="AI Music Analyzer & Personal EQ Player">
+
+  <title>AI Music Analyzer & Personal EQ Player</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- 상단 헤더 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">♫</div>
+
+        <div class="brand-text">
+          <h1>Music Analyzer</h1>
+          <span>PERSONAL EQ PLAYER</span>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span id="databaseStatus">저장소 확인 중</span>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+
+      <!-- 홈 -->
+      <section class="page active" id="page-home">
+        <div class="welcome-section">
+          <span class="eyebrow">YOUR PERSONAL MUSIC SPACE</span>
+          <h2>음악을 이해하고,<br>나만의 소리로 듣다.</h2>
+          <p>
+            음악의 특성을 분석하고 나만의 EQ를 제작하며
+            취향에 맞는 새로운 음악을 발견하세요.
+          </p>
+        </div>
+
+        <div class="quick-grid">
+
+          <button class="quick-card" data-navigate="search">
+            <span class="quick-icon">⌕</span>
+            <strong>음악 검색</strong>
+            <span>원하는 음악 찾기</span>
+          </button>
+
+          <button class="quick-card" data-navigate="analysis">
+            <span class="quick-icon">◉</span>
+            <strong>음악 분석</strong>
+            <span>음악의 특성 분석</span>
+          </button>
+
+          <button class="quick-card" data-navigate="equalizer">
+            <span class="quick-icon">≋</span>
+            <strong>EQ 제작</strong>
+            <span>나만의 소리 만들기</span>
+          </button>
+
+          <button class="quick-card" data-navigate="recommend">
+            <span class="quick-icon">✧</span>
+            <strong>음악 추천</strong>
+            <span>새로운 음악 발견</span>
+          </button>
+
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">WORKSPACE</span>
+            <h3>나의 음악 공간</h3>
+          </div>
+        </div>
+
+        <div class="workspace-list">
+
+          <button class="workspace-item" data-navigate="library">
+            <span class="workspace-icon">♫</span>
+            <span class="workspace-text">
+              <strong>음악 라이브러리</strong>
+              <small>저장한 음악과 EQ 관리</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+
+          <button class="workspace-item" data-navigate="player">
+            <span class="workspace-icon">▶</span>
+            <span class="workspace-text">
+              <strong>음악 플레이어</strong>
+              <small>음악 재생 및 EQ 적용</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+
+          <button class="workspace-item" data-navigate="taste">
+            <span class="workspace-icon">♡</span>
+            <span class="workspace-text">
+              <strong>나의 음악 취향</strong>
+              <small>음악 및 음향 취향 관리</small>
+            </span>
+            <span class="arrow">›</span>
+          </button>
+
+        </div>
+
+        <div class="development-card">
+          <div class="development-header">
+            <span class="development-icon">⚙</span>
+            <strong>프로젝트 개발 상태</strong>
+          </div>
+
+          <p>
+            현재 기본 화면과 로컬 데이터 저장 구조를 구축하고 있습니다.
+          </p>
+
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+
+          <small>1단계 · 프로젝트 기반 구축</small>
+        </div>
+      </section>
+
+
+      <!-- 음악 검색 -->
+      <section class="page" id="page-search">
+        <div class="page-heading">
+          <span class="eyebrow">DISCOVER MUSIC</span>
+          <h2>음악 검색</h2>
+          <p>원하는 곡이나 아티스트를 검색합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">⌕</div>
+          <h3>음악 검색 시스템</h3>
+          <p>
+            실제 음악 데이터 제공처와 연결할 예정입니다.
+            검색 결과에서 정확한 곡을 확인한 뒤 분석을 시작하도록 설계합니다.
+          </p>
+          <span class="feature-status">2단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- 음악 분석 -->
+      <section class="page" id="page-analysis">
+        <div class="page-heading">
+          <span class="eyebrow">AUDIO ANALYSIS</span>
+          <h2>음악 분석</h2>
+          <p>음악의 실제 음향적 특성을 분석합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">◉</div>
+          <h3>오디오 분석 엔진</h3>
+          <p>
+            실제 오디오 파일을 기반으로 FFT, RMS,
+            주파수 분포 및 음악적 특성을 분석할 예정입니다.
+          </p>
+          <span class="feature-status">3단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- EQ 제작 -->
+      <section class="page" id="page-equalizer">
+        <div class="page-heading">
+          <span class="eyebrow">PERSONAL SOUND</span>
+          <h2>EQ 제작</h2>
+          <p>곡별 EQ와 나만의 음향 취향을 설계합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">≋</div>
+          <h3>개인 맞춤 EQ 엔진</h3>
+          <p>
+            기본 EQ 3종, 추가 EQ 생성,
+            태그 선택 및 가중치 기반 EQ 제작 기능을 구현할 예정입니다.
+          </p>
+          <span class="feature-status">4단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- 라이브러리 -->
+      <section class="page" id="page-library">
+        <div class="page-heading">
+          <span class="eyebrow">MY COLLECTION</span>
+          <h2>음악 라이브러리</h2>
+          <p>저장한 음악과 EQ를 관리합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">♫</div>
+          <h3>나의 음악 보관함</h3>
+          <p>
+            곡별 다중 EQ 저장, 수정, 복제,
+            삭제 및 즐겨찾기 기능을 구현할 예정입니다.
+          </p>
+          <span class="feature-status">5단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- 플레이어 -->
+      <section class="page" id="page-player">
+        <div class="page-heading">
+          <span class="eyebrow">MUSIC PLAYER</span>
+          <h2>음악 플레이어</h2>
+          <p>실제 오디오에 EQ를 적용하여 재생합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">▶</div>
+          <h3>자체 음악 플레이어</h3>
+          <p>
+            오디오 재생, 실시간 EQ 적용,
+            재생 목록 및 곡 변경 시 EQ 자동 전환을 구현할 예정입니다.
+          </p>
+          <span class="feature-status">6단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- 취향 분석 -->
+      <section class="page" id="page-taste">
+        <div class="page-heading">
+          <span class="eyebrow">YOUR TASTE</span>
+          <h2>나의 음악 취향</h2>
+          <p>음악 취향과 음향 취향을 별도로 학습합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">♡</div>
+          <h3>개인 취향 프로필</h3>
+          <p>
+            음악 감상 기록, EQ 사용 패턴,
+            태그별 선호도를 축적할 예정입니다.
+          </p>
+          <span class="feature-status">7단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- 음악 추천 -->
+      <section class="page" id="page-recommend">
+        <div class="page-heading">
+          <span class="eyebrow">PERSONAL RECOMMENDATION</span>
+          <h2>AI 음악 추천</h2>
+          <p>나의 취향에 맞는 새로운 음악을 발견합니다.</p>
+        </div>
+
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">✧</div>
+          <h3>개인 맞춤 음악 추천</h3>
+          <p>
+            음악 선호와 음향 선호를 함께 고려하여
+            새로운 음악과 곡별 EQ를 추천할 예정입니다.
+          </p>
+          <span class="feature-status">7단계 개발 예정</span>
+        </div>
+      </section>
+
+
+      <!-- 설정 -->
+      <section class="page" id="page-settings">
+        <div class="page-heading">
+          <span class="eyebrow">APPLICATION</span>
+          <h2>설정</h2>
+          <p>앱과 로컬 데이터 저장 상태를 확인합니다.</p>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-row">
+            <span>프로젝트 버전</span>
+            <strong>0.1.0</strong>
+          </div>
+
+          <div class="settings-row">
+            <span>데이터 저장 방식</span>
+            <strong>IndexedDB</strong>
+          </div>
+
+          <div class="settings-row">
+            <span>실행 환경</span>
+            <strong>Browser</strong>
+          </div>
+
+          <div class="settings-row">
+            <span>데이터베이스 상태</span>
+            <strong id="settingsDatabaseStatus">확인 중</strong>
+          </div>
+        </div>
+
+        <div class="settings-note">
+          <strong>데이터 관리</strong>
+          <p>
+            향후 음악, EQ, 취향 및 재생 기록을
+            이 기기의 브라우저에 저장하도록 확장합니다.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- 하단 메뉴 -->
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+
+      <button class="nav-item active" data-view="home">
+        <span class="nav-icon">⌂</span>
+        <span>홈</span>
+      </button>
+
+      <button class="nav-item" data-view="search">
+        <span class="nav-icon">⌕</span>
+        <span>검색</span>
+      </button>
+
+      <button class="nav-item" data-view="equalizer">
+        <span class="nav-icon">≋</span>
+        <span>EQ</span>
+      </button>
+
+      <button class="nav-item" data-view="library">
+        <span class="nav-icon">♫</span>
+        <span>보관함</span>
+      </button>
+
+      <button class="nav-item" data-view="player">
+        <span class="nav-icon">▶</span>
+        <span>플레이어</span>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+            </html>
