@@ -1195,7 +1195,7 @@ function setText(id, value) {
 }
 
 
-function displayAnalysis(track, result) {
+function displayAnalysis(track, result, tagRecord = null) {
 
   elements.analysisResults.hidden = false;
 
