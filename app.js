@@ -1243,6 +1243,8 @@ function displayAnalysis(track, result, tagRecord = null) {
 
   drawSpectrum(result.spectrum);
 
+displayAcousticTags(tagRecord);
+   
 }
 
 
